@@ -1,0 +1,189 @@
+/* Import a clean, readable font to match Unsplash wallpaper aesthetic */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+
+/* Base */
+html, body {
+  height: 100%;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  scroll-behavior: smooth;
+  margin: 0;
+}
+
+a { transition: color 0.2s ease, opacity 0.2s ease; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.animate-fadeIn { animation: fadeIn 600ms ease both; }
+
+/* Wallpaper-style hero background (cover, subtle vignette) */
+:root{ --wallpaper-url: url("images/wallpaper-4k.jpg"); --overlay: rgba(2,6,23,0.48); --glass: rgba(255,255,255,0.06); --muted: #cbd5e1; --accent: #7dd3fc; }
+body.hero-bg::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: var(--wallpaper-url);
+  background-size: cover;
+  background-position: center center;
+  filter: saturate(0.95) contrast(0.95) brightness(0.55);
+  z-index: -3;
+}
+.hero-bg::after {
+  /* subtle dark overlay + vignette */
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.18), rgba(0,0,0,0.5));
+  mix-blend-mode: multiply;
+  z-index: -2;
+}
+
+/* Form page wave background (place your attached image as images/wave-bg.jpg) */
+:root{ --form-wave-url: url("images/wave-bg.jpg"); }
+.form-bg::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  /* Try image first, then fallback to gradient if image not found */
+  background-image: var(--form-wave-url), linear-gradient(180deg, #f1f5f9 0%, #e2eefc 45%, #dbeafe 100%);
+  background-size: cover;
+  background-position: center bottom;
+  filter: saturate(0.95) contrast(0.95) brightness(0.95);
+  z-index: 0; /* sit behind page content but above page background */
+}
+.form-bg::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.6) 35%, rgba(255,255,255,0.92) 60%, rgba(255,255,255,0.98) 100%);
+  mix-blend-mode: normal;
+  z-index: 1; /* overlay to soften contrast */
+}
+
+.form-main-wrapper { position: relative; z-index: 2; }
+
+/* When using form-bg, make the body background transparent so the image is visible */
+body.form-bg { background-color: transparent !important; }
+
+/* Glass card used for hero content and other panels */
+.glass-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+  border: 1px solid rgba(255,255,255,0.06);
+  backdrop-filter: blur(8px) saturate(120%);
+  -webkit-backdrop-filter: blur(8px) saturate(120%);
+  box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+}
+
+/* Transparent navbar when on hero (index) */
+.nav-transparent { background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); }
+.nav-solid { background-color: rgba(8,12,20,0.8); }
+
+/* Typography */
+.hero-title { color: #ffffff; letter-spacing: -0.01em; }
+.muted { color: var(--muted); }
+
+/* Button styles */
+.btn-primary { background: linear-gradient(90deg,#60a5fa,#3b82f6); color: white; padding: 0.6rem 1rem; border-radius: 0.5rem; box-shadow: 0 8px 18px rgba(59,130,246,0.18); }
+.btn-ghost { background: rgba(255,255,255,0.08); color: #fff; padding: 0.5rem 0.8rem; border-radius: 0.5rem; border: 1px solid rgba(255,255,255,0.06); }
+
+/* Cards */
+.card-plain { background: rgba(255,255,255,0.03); border-radius: 0.75rem; padding: 1rem; }
+
+/* Slider / hero images */
+.slide { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 500ms ease; object-fit: cover; }
+.slide.active { opacity: 1; z-index: 1; }
+.hero-controls { position: absolute; left: 0; right: 0; bottom: 0.75rem; display:flex; justify-content:center; gap:0.5rem; }
+.hero-dot { width:10px; height:10px; border-radius:9999px; background:rgba(255,255,255,0.28); cursor:pointer; }
+.hero-dot.active { background:#ffffff; }
+.hero-nav { position:absolute; top:50%; transform:translateY(-50%); color:#fff; background:rgba(0,0,0,0.28); padding:0.45rem 0.55rem; border-radius:9999px; cursor:pointer; }
+
+/* Gallery card enhancements */
+.gallery-article { transition: transform 350ms cubic-bezier(.2,.9,.3,1), box-shadow 260ms ease; transform-origin: center bottom; }
+.gallery-article:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 20px 40px rgba(2,6,23,0.5); }
+
+/* Bigger image viewport and framed border */
+.gallery-img-wrap { display:block; overflow:hidden; border-radius: 0.75rem; border: 6px solid rgba(255,255,255,0.06); }
+.gallery-img { width:100%; height:420px; object-fit:cover; transition: transform 700ms cubic-bezier(.2,.9,.3,1); display:block; }
+.gallery-article:hover .gallery-img { transform: scale(1.06) rotate(-0.6deg); }
+
+/* Floating overlay CTA on hover */
+.overlay-cta { position:absolute; right:0.75rem; bottom:0.75rem; background: linear-gradient(90deg, rgba(59,130,246,0.9), rgba(96,165,250,0.9)); color:white; padding:0.5rem 0.9rem; border-radius:9999px; box-shadow: 0 8px 20px rgba(59,130,246,0.18); transform: translateY(10px); opacity:0; transition: all 260ms ease; }
+.gallery-article:hover .overlay-cta { transform: translateY(0); opacity:1; }
+
+/* Make tags look cleaner on darker backgrounds */
+.tag-pill { background: rgba(255,255,255,0.06); color: #e6eefb; border: 1px solid rgba(255,255,255,0.04); }
+
+
+/* Adjustments to existing utility overrides (keep Tailwind usable) */
+.bg-white { background-color: #ffffff !important; }
+.text-white { color: #ffffff !important; }
+.text-gray-400, .text-gray-300 { color: var(--muted) !important; }
+
+/* Small responsive tweaks */
+@media (max-width:640px) {
+  .hero-title { font-size: 1.3rem; }
+}
+
+footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.1); /* Halus dan tidak mencolok */
+  box-shadow:
+    0 -2px 16px 0 rgba(23,78,166,0.32), /* shadow biru lebih tebal */
+    0 -1px 0 0 rgba(255,255,255,0.08); /* highlight tipis di atas */
+  position: relative;
+  overflow: visible;
+}
+
+/* Gradient overlay di atas footer agar transisi lebih smooth dan shadow lebih terlihat */
+.footer-gradient {
+  position: absolute;
+  top: -24px;
+  left: 0;
+  width: 100%;
+  height: 24px;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(23,78,166,0.12) 0%, rgba(23,78,166,0.32) 100%);
+  z-index: 1;
+}
+
+/* Modern modal for portfolio preview */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(2,6,23,0.6);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 80;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+.modal-backdrop.show { display: flex; }
+.modal-card {
+  width: min(1100px, 94vw);
+  max-height: 88vh;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 20px 48px rgba(2,6,23,0.6);
+  transform: translateY(12px) scale(0.98);
+  opacity: 0;
+  transition: transform 320ms cubic-bezier(.2,.9,.3,1), opacity 260ms ease;
+}
+.modal-card.show { transform: translateY(0) scale(1); opacity: 1; }
+.modal-inner {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+}
+.modal-iframe-wrap { background: #fff; display:flex; align-items:center; justify-content:center; }
+.modal-iframe { width:100%; height:72vh; border:0; display:block; }
+.modal-meta { padding:1.25rem; background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); color:var(--muted); }
+.modal-meta h4 { margin:0 0 0.5rem 0; color:#0f172a; }
+.modal-meta p { margin:0 0 1rem 0; font-size:0.95rem; color:#374151; }
+.modal-actions { display:flex; gap:0.5rem; }
+.modal-close-btn { position:absolute; right:0.75rem; top:0.75rem; z-index:90; background:rgba(255,255,255,0.85); border-radius:9999px; width:40px; height:40px; display:flex; align-items:center; justify-content:center; box-shadow:0 6px 18px rgba(2,6,23,0.16); cursor:pointer; }
+.modal-placeholder { padding:1rem; }
+
+@media (max-width:900px) {
+  .modal-inner { grid-template-columns: 1fr; }
+  .modal-iframe { height:56vh; }
+  .modal-meta { order:3; }
+}
